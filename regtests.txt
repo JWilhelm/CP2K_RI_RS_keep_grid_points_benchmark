@@ -1,0 +1,12 @@
+Regtests whose reference values change (EPS_FILTER of the test input; "cut-converged" = same input at EPS_FILTER 1e-14,
+where the current CP2K master and the pull request give the same result)
+
+test                                                         quantity            current master   pull request   cut-converged
+regtest-kp-hfx-ri-rs/05_RIRS_HSE06_HI_soc_forces_stress      energy (Ha)          -11.97926872    -12.00467627    -12.00467655
+                                                             force x atom 1       -0.0243254090   -0.0125154312   -0.0125149589
+                                                             stress 1/3 Tr (bar)   20551.62069     14944.82499     14943.72983
+regtest-gw-realspace-kp/12_RIRS_G0W0_PBE_2D_AUTO_RI_H2_odd_k G0W0 gaps (eV)        23.241/24.794   26.177/27.143   26.183/27.144
+regtest-gw-realspace-kp/13_RIRS_G0W0_PBE_2D_AUTO_RI_H2_GAPW  G0W0 gaps (eV)        23.094/24.008   25.740/25.987   25.727/25.955
+regtest-gw-realspace-kp/14_RIRS_G0W0_PBE_2D_AUTO_RI_H2_GPW   G0W0 gaps (eV)        23.102/24.016   25.742/25.990   25.729/25.958
+
+Run time (s), current master / pull request: HSE06 05 4.02/4.05, G0W0 12 4.01/3.86, G0W0 13 3.74/3.59, G0W0 14 3.98/3.93.
